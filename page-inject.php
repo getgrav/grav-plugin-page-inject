@@ -344,6 +344,11 @@ class PageInjectPlugin extends Plugin
                     return null;
                 }
             }
+            // Content that injects a page follows that page's permissions, as a page collection does (Grav 2.2.49)
+            $rules = \Grav\Common\Page\PageReadRules::class;
+            if (!$enforce_access && class_exists($rules) && !$rules::mayShow($inject, $page)) {
+                return null;
+            }
             // Force HTML to avoid issues with News Feeds
             $inject->templateFormat('html');
             if ($type == 'page-inject') {

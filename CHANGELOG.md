@@ -1,3 +1,9 @@
+# v2.2.3
+## 12/30/2026
+
+1. [](#bugfix)
+    * An injected page follows its page permissions, as page collections do in Grav 2.2.49: a page that is unpublished or has access rules, and denies `read` to a group that can edit the page with the injection, is not injected
+
 # v2.2.2
 ## 07/30/2026
 
